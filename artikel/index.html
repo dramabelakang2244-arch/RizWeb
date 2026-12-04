@@ -565,7 +565,9 @@
           const tombolKembali = konten.querySelector('.back-link');
           if (tombolKembali) tombolKembali.remove();
           body.innerHTML = konten.innerHTML;
-          history.pushState({ url: fileUrl }, '', fileUrl);
+
+          const cleanUrl = fileUrl.replace('.html', '');
+          history.pushState({ url: cleanUrl }, '', cleanUrl);
         } else {
           window.location.href = fileUrl;
         }
