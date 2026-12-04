@@ -319,18 +319,18 @@
 
 <body id="top">
 
-    <header>
-    <a href="../" class="logo">
+  <header>
+    <a href="../index.html" class="logo">
       <span class="logo-gold">⚡</span>
       <span class="logo-white">Riz</span>
       <span class="logo-gold">Web.</span>
     </a>
     <nav class="nav-links">
-      <a href="../#keunggulan">Keunggulan</a>
-      <a href="../#paket">Paket Harga</a>
-      <a href="../#portofolio">Portofolio</a>
-      <a href="./" class="active">Artikel</a>
-      <a href="../#faq">FAQ</a>
+      <a href="../index.html#keunggulan">Keunggulan</a>
+      <a href="../index.html#paket">Paket Harga</a>
+      <a href="../index.html#portofolio">Portofolio</a>
+      <a href="index.html" class="active">Artikel</a>
+      <a href="../index.html#faq">FAQ</a>
     </nav>
     <a href="https://wa.me" class="btn-chat">
       💬 Chat Admin
@@ -352,7 +352,7 @@
           📅 Jumat, 4 Desember 2026 • 14:09 WIB
         </div>
         <h2>
-          <a href="pembuatan-website-murah-madiun.html"
+          <a href="pembuatan-website-murah-madiun"
              onclick="bukaArtikel(event, 'pembuatan-website-murah-madiun.html')">
             ⚡ Jasa Pembuatan Website Murah Madiun Terima Beres untuk UMKM
           </a>
@@ -547,11 +547,9 @@
   <script>
     const modal = document.getElementById('modalBox');
     const body = document.getElementById('modalBody');
-    const urlAsli = window.location.pathname.replace('index.html', '');
+    const urlAsli = window.location.pathname;
 
-    if (window.location.pathname.endsWith('index.html')) {
-      history.replaceState({}, '', urlAsli);
-    }
+    async function bukaArtikel(e, fileUrl) {
       e.preventDefault();
       body.innerHTML = '<p style="text-align:center; padding:2rem;">Memuat artikel...</p>';
       modal.classList.add('active');
@@ -563,7 +561,7 @@
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const konten = doc.querySelector('.article-wrap');
 
-        if (konten) {
+                if (konten) {
           const tombolKembali = konten.querySelector('.back-link');
           if (tombolKembali) tombolKembali.remove();
           body.innerHTML = konten.innerHTML;
