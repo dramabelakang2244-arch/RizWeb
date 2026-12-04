@@ -319,18 +319,18 @@
 
 <body id="top">
 
-  <header>
-    <a href="../index.html" class="logo">
+    <header>
+    <a href="../" class="logo">
       <span class="logo-gold">⚡</span>
       <span class="logo-white">Riz</span>
       <span class="logo-gold">Web.</span>
     </a>
     <nav class="nav-links">
-      <a href="../index.html#keunggulan">Keunggulan</a>
-      <a href="../index.html#paket">Paket Harga</a>
-      <a href="../index.html#portofolio">Portofolio</a>
-      <a href="index.html" class="active">Artikel</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="../#keunggulan">Keunggulan</a>
+      <a href="../#paket">Paket Harga</a>
+      <a href="../#portofolio">Portofolio</a>
+      <a href="./" class="active">Artikel</a>
+      <a href="../#faq">FAQ</a>
     </nav>
     <a href="https://wa.me" class="btn-chat">
       💬 Chat Admin
@@ -547,9 +547,11 @@
   <script>
     const modal = document.getElementById('modalBox');
     const body = document.getElementById('modalBody');
-    const urlAsli = window.location.pathname;
+    const urlAsli = window.location.pathname.replace('index.html', '');
 
-    async function bukaArtikel(e, fileUrl) {
+    if (window.location.pathname.endsWith('index.html')) {
+      history.replaceState({}, '', urlAsli);
+    }
       e.preventDefault();
       body.innerHTML = '<p style="text-align:center; padding:2rem;">Memuat artikel...</p>';
       modal.classList.add('active');
