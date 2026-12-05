@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Artikel &amp; Tips Website - RizWeb Madiun</title>
+  <title>Artikel & Tips Website - RizWeb Madiun</title>
   <style>
     :root {
       --bg-main: #0b111e;
@@ -26,9 +26,11 @@
       background: var(--bg-main);
       color: var(--white);
       line-height: 1.7;
+      overflow-x: hidden;
     }
     header {
       background: rgba(11, 17, 30, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid rgba(255,255,255,0.06);
       padding: 1.1rem 8%;
       display: flex;
@@ -48,16 +50,23 @@
     .nav-links {
       display: flex;
       gap: 1.8rem;
+      align-items: center;
     }
     .nav-links a {
       color: #cbd5e1;
       text-decoration: none;
       font-size: 0.92rem;
+      transition: 0.2s;
     }
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--gold);
       font-weight: 700;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     .btn-chat {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
@@ -67,7 +76,34 @@
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+
+    /* Tombol Hamburger Khusus HP */
+    .menu-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .menu-toggle:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .menu-cta-mobile {
+      display: none;
+    }
+
     .hero {
       text-align: center;
       padding: 4rem 5% 2rem;
@@ -308,11 +344,47 @@
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
+      z-index: 90;
     }
+
     @media (max-width: 768px) {
-      .nav-links { display: none; }
+      header { padding: 0.95rem 5%; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #0f172a;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 0.6rem 5% 1.25rem;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+      }
+      .nav-links.active { display: flex; }
+      .nav-links a {
+        padding: 0.85rem 0.25rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        font-size: 0.98rem;
+      }
+      .nav-links a:last-of-type { border-bottom: none; }
+      .menu-cta-mobile {
+        display: flex;
+        margin-top: 0.75rem;
+        width: 100%;
+        color: #0b111e !important;
+        font-weight: 700;
+      }
       .modal-box { padding: 1.5rem; }
       .modal-body h1 { font-size: 1.45rem; }
+    }
+
+    @media (max-width: 480px) {
+      .nav-cta-desktop { display: none; }
+      .hero h1 { font-size: 1.9rem; }
     }
   </style>
 </head>
@@ -325,20 +397,24 @@
       <span class="logo-white">Riz</span>
       <span class="logo-gold">Web.</span>
     </a>
-    <nav class="nav-links">
-      <a href="../index.html#keunggulan">Keunggulan</a>
-      <a href="../index.html#paket">Paket Harga</a>
-      <a href="../index.html#portofolio">Portofolio</a>
-      <a href="index.html" class="active">Artikel</a>
-      <a href="../index.html#faq">FAQ</a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="../index.html#keunggulan" onclick="tutupMenu()">Keunggulan</a>
+      <a href="../index.html#paket" onclick="tutupMenu()">Paket Harga</a>
+      <a href="../index.html#portofolio" onclick="tutupMenu()">Portofolio</a>
+      <a href="index.html" class="active" onclick="tutupMenu()">Artikel</a>
+      <a href="../index.html#faq" onclick="tutupMenu()">FAQ</a>
+      <a href="https://wa.me/6285749275680" target="_blank" class="btn-chat menu-cta-mobile" onclick="tutupMenu()">💬 Chat Admin</a>
     </nav>
-    <a href="https://wa.me" class="btn-chat">
-      💬 Chat Admin
-    </a>
+
+    <div class="nav-actions">
+      <a href="https://wa.me/6285749275680" target="_blank" class="btn-chat nav-cta-desktop">💬 Chat Admin</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu" aria-expanded="false">☰</button>
+    </div>
   </header>
 
   <section class="hero">
-    <div class="badge">✨ ARTIKEL &amp; WAWASAN DIGITAL</div>
+    <div class="badge">✨ ARTIKEL & WAWASAN DIGITAL</div>
     <h1>Insight Bisnis Bersama <span>RizWeb.</span></h1>
     <p>Panduan pembuatan website dan optimasi SEO Google untuk UMKM.</p>
   </section>
@@ -375,7 +451,7 @@
         <h2>
           <a href="digitalisasi-umkm-madiun-naik-kelas.html"
              onclick="bukaArtikel(event, 'digitalisasi-umkm-madiun-naik-kelas.html')">
-            🚀 Strategi Digitalisasi UMKM Madiun Naik Kelas &amp; Banjir Order
+            🚀 Strategi Digitalisasi UMKM Madiun Naik Kelas & Banjir Order
           </a>
         </h2>
         <p class="excerpt">
@@ -455,11 +531,11 @@
         <h2>
           <a href="jasa-website-madiun-terpercaya.html"
              onclick="bukaArtikel(event, 'jasa-website-madiun-terpercaya.html')">
-            📍 Jasa Website Madiun Terpercaya untuk Perusahaan &amp; UMKM Lokal
+            📍 Jasa Website Madiun Terpercaya untuk Perusahaan & UMKM Lokal
           </a>
         </h2>
         <p class="excerpt">
-          Mencari jasa website Madiun yang hasilnya rapi, cepat online, dan ramah Google? RizWeb melayani pembuatan website di Kota &amp; Kabupaten Madiun mulai Rp 499rb...
+          Mencari jasa website Madiun yang hasilnya rapi, cepat online, dan ramah Google? RizWeb melayani pembuatan website di Kota & Kabupaten Madiun mulai Rp 499rb...
         </p>
         <a href="jasa-website-madiun-terpercaya.html"
            class="btn-read"
@@ -475,7 +551,7 @@
         <h2>
           <a href="jasa-pembuatan-website-ponorogo.html"
              onclick="bukaArtikel(event, 'jasa-pembuatan-website-ponorogo.html')">
-            🦁 Jasa Pembuatan Website Ponorogo Murah &amp; Profesional untuk UMKM
+            🦁 Jasa Pembuatan Website Ponorogo Murah & Profesional untuk UMKM
           </a>
         </h2>
         <p class="excerpt">
@@ -495,7 +571,7 @@
         <h2>
           <a href="jasa-pembuatan-website-magetan.html"
              onclick="bukaArtikel(event, 'jasa-pembuatan-website-magetan.html')">
-            🏔️ Jasa Pembuatan Website Magetan Murah &amp; Profesional untuk Wisata &amp; UMKM
+            🏔️ Jasa Pembuatan Website Magetan Murah & Profesional untuk Wisata & UMKM
           </a>
         </h2>
         <p class="excerpt">
@@ -515,7 +591,7 @@
         <h2>
           <a href="jasa-pembuatan-website-ngawi.html"
              onclick="bukaArtikel(event, 'jasa-pembuatan-website-ngawi.html')">
-            🌿 Jasa Pembuatan Website Ngawi Murah &amp; Profesional untuk UMKM
+            🌿 Jasa Pembuatan Website Ngawi Murah & Profesional untuk UMKM
           </a>
         </h2>
         <p class="excerpt">
@@ -542,15 +618,40 @@
     <p style="margin-top:0.5rem;">© 2026 RizWeb Digital Studio.</p>
   </footer>
 
-  <a href="https://wa.me" class="wa-float">💬 Tanya RizWeb</a>
+  <a href="https://wa.me/6285749275680?text=Halo%20RizWeb,%20saya%20ingin%20konsultasi%20website" target="_blank" class="wa-float">💬 Tanya RizWeb</a>
 
   <script>
+    // Kontrol Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isActive = navLinks.classList.toggle('active');
+      menuToggle.textContent = isActive ? '✕' : '☰';
+      menuToggle.setAttribute('aria-expanded', isActive);
+    });
+
+    function tutupMenu() {
+      navLinks.classList.remove('active');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('header') && navLinks.classList.contains('active')) {
+        tutupMenu();
+      }
+    });
+
+    // Kontrol Popup Artikel
     const modal = document.getElementById('modalBox');
     const body = document.getElementById('modalBody');
     const urlAsli = window.location.pathname;
 
     async function bukaArtikel(e, fileUrl) {
       e.preventDefault();
+      tutupMenu();
       body.innerHTML = '<p style="text-align:center; padding:2rem;">Memuat artikel...</p>';
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -561,7 +662,7 @@
         const doc = new DOMParser().parseFromString(html, 'text/html');
         const konten = doc.querySelector('.article-wrap');
 
-                if (konten) {
+        if (konten) {
           const tombolKembali = konten.querySelector('.back-link');
           if (tombolKembali) tombolKembali.remove();
           body.innerHTML = konten.innerHTML;
@@ -589,6 +690,13 @@
     window.addEventListener('popstate', function() {
       modal.classList.remove('active');
       document.body.style.overflow = 'auto';
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        tutup();
+        tutupMenu();
+      }
     });
   </script>
 
